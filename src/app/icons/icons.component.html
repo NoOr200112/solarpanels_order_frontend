@@ -1,0 +1,63 @@
+<div class="main-content">
+  <div class="container-fluid">
+    <div class="card card-plain">
+      <div class="card-header card-header-danger">
+        <h4 class="card-title">Invoice Details</h4>
+        <p class="card-category">
+          Review the details of your solar panel order, including payment, shipping, and tax information.
+        </p>
+      </div>
+
+      <!-- Invoice Table -->
+      <div class="card-body">
+        <div class="table-responsive">
+          <table class="table table-hover">
+            <thead class="text-danger">
+              <tr>
+                <th>#</th>
+                <th>Order ID</th>
+                <th>Total Amount</th>
+                <th>Invoice Date</th>
+                <th>Payment Status</th>
+                <th>Shipping Address</th>
+                <th>Download</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let invoice of invoices; let i = index">
+                <td>{{ i + 1 }}</td>
+                <td>{{ invoice.orderId }}</td>
+                <td>{{ invoice.totalAmount | currency }}</td>
+                <td>{{ invoice.invoiceDate | date: 'medium' }}</td>
+                <td>{{ invoice.paymentStatus }}</td>
+                <td>
+                  {{ invoice.shippingAddress.street }},
+                  {{ invoice.shippingAddress.city }},
+                  {{ invoice.shippingAddress.country }},
+                  {{ invoice.shippingAddress.postalCode }}
+                </td>
+                <td>
+                  <button mat-raised-button color="primary" (click)="downloadInvoice(invoice.id)">
+                    <i class="material-icons">download</i> PDF
+                  </button>
+                </td>
+              </tr>
+              <tr *ngIf="invoices.length === 0">
+                <td colspan="7" class="text-center text-muted">
+                  No invoices available for your account.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Optional Extra Details Section -->
+      <div class="card-footer">
+        <p class="text-muted">
+          If you have any questions about your invoice or payment, please contact our support team.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

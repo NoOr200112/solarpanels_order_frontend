@@ -1,0 +1,32 @@
+<div class="auth-container">
+  <div class="auth-card">
+    <div class="logo">
+      <img src="assets/solartech-logo.png" alt="SolarTech Logo" />
+      <h1>SolarTech</h1>
+    </div>
+
+    <h2 *ngIf="isLogin">Welcome Back 🌞</h2>
+    <h2 *ngIf="!isLogin">Join SolarTech 🌞</h2>
+
+    <form (ngSubmit)="onSubmit()">
+      <div *ngIf="!isLogin" class="form-group">
+        <input type="text" placeholder="Full Name" required [(ngModel)]="user.name" name="name" />
+      </div>
+
+      <div class="form-group">
+        <input type="email" placeholder="Email Address" required [(ngModel)]="user.email" name="email" />
+      </div>
+
+      <div class="form-group">
+        <input type="password" placeholder="Password" required [(ngModel)]="user.password" name="password" />
+      </div>
+
+      <button type="submit">{{ isLogin ? 'Login' : 'Sign Up' }}</button>
+    </form>
+
+    <p class="switch-text">
+      {{ isLogin ? "Don't have an account?" : "Already have an account?" }}
+      <a (click)="toggleMode()">{{ isLogin ? 'Sign up' : 'Login' }}</a>
+    </p>
+  </div>
+</div>

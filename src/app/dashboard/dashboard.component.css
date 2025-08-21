@@ -1,0 +1,56 @@
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.product-card {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+    padding: 15px;
+    background-color: #fff;
+}
+
+.product-header h3 {
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+.product-tag {
+    background-color: green;
+    color: white;
+    font-size: 0.8rem;
+    padding: 2px 8px;
+    border-radius: 4px;
+    display: inline-block;
+    margin-top: 5px;
+}
+
+.product-tag.sold-out {
+    background-color: #666;
+}
+
+.product-img img {
+    width: 100%;
+    height: auto;
+}
+
+.product-details {
+    margin-top: 10px;
+}
+
+.rating {
+    color: #ffb400;
+    font-weight: bold;
+}
+
+.price {
+    font-size: 1.2rem;
+    color: #28a745;
+}
+
+.sku {
+    font-size: 0.9rem;
+    color: #555;
+}
